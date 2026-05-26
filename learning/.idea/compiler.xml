@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel>
+      <module name="learning.dispatcher.ams" target="1.5" />
+      <module name="learning.dispatcher.cloud" target="1.5" />
+      <module name="learning.it.tests" target="1.8" />
+      <module name="learning.ui.frontend.react.forms.af" target="1.5" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

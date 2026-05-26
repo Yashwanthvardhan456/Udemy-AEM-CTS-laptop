@@ -1,0 +1,77 @@
+{
+  "id":"com.adobe.aem.learning:learning.all:slingosgifeature:0.0.1-SNAPSHOT",
+  "bundles":[
+    {
+      "id":"com.adobe.aem.learning:learning.core:0.0.1-SNAPSHOT",
+      "Bundle-SymbolicName":"learning.core",
+      "Bundle-Version":"0.0.1.SNAPSHOT",
+      "start-order":"20",
+      "content-package-origins":"com.adobe.aem.learning:learning.all:0.0.1-SNAPSHOT"
+    }
+  ],
+  "configurations":  {
+    "com.adobe.cq.commerce.core.components.internal.services.UrlProviderImpl":    {
+      "productUrlTemplate":"{{page}}.{{url_key}}.html#{{variant_sku}}",
+      "productIdentifierLocation":"SELECTOR",
+      "productIdentifierType":"URL_KEY",
+      "categoryUrlTemplate":"{{page}}.{{id}}.html",
+      "categoryIdentifierLocation":"SELECTOR",
+      "categoryIdentifierType":"ID",
+      ":configurator:content-package-origins":"com.adobe.aem.learning:learning.all:0.0.1-SNAPSHOT|com.adobe.aem.learning:learning.ui.config:0.0.1-SNAPSHOT"
+    },
+    "com.adobe.cq.commerce.core.components.internal.servlets.SpecificPageFilterFactory~default":    {
+      "sling.filter.pattern":"/content/LEARN/.*?/(category-page|product-page)",
+      ":configurator:content-package-origins":"com.adobe.aem.learning:learning.all:0.0.1-SNAPSHOT|com.adobe.aem.learning:learning.ui.config:0.0.1-SNAPSHOT"
+    },
+    "com.adobe.cq.commerce.graphql.client.impl.GraphqlClientImpl~default":    {
+      "httpMethod":"GET",
+      "connectionTimeout:Integer":5000,
+      "maxHttpConnections:Integer":20,
+      "url":"https://hostname.com/graphql",
+      "identifier":"default",
+      "requestPoolTimeout:Integer":2000,
+      "acceptSelfSignedCertificates":false,
+      "socketTimeout:Integer":5000,
+      ":configurator:content-package-origins":"com.adobe.aem.learning:learning.all:0.0.1-SNAPSHOT|com.adobe.aem.learning:learning.ui.config:0.0.1-SNAPSHOT"
+    },
+    "com.adobe.cq.wcm.core.components.internal.servlets.TableOfContentsFilter~LEARN":    {
+      "enabled":"true",
+      ":configurator:content-package-origins":"com.adobe.aem.learning:learning.all:0.0.1-SNAPSHOT|com.adobe.aem.learning:learning.ui.config:0.0.1-SNAPSHOT"
+    },
+    "org.apache.sling.commons.log.LogManager.factory.config~LEARN":    {
+      "org.apache.sling.commons.log.names":[
+        "com.adobe.aem.learning"
+      ],
+      "org.apache.sling.commons.log.level":"INFO",
+      "org.apache.sling.commons.log.file":"logs/error.log",
+      "org.apache.sling.commons.log.additiv":"false",
+      ":configurator:content-package-origins":"com.adobe.aem.learning:learning.all:0.0.1-SNAPSHOT|com.adobe.aem.learning:learning.ui.config:0.0.1-SNAPSHOT"
+    }
+  },
+  "content-packages:ARTIFACTS|true":[
+    "com.adobe.aem.learning:learning.ui.apps:zip:cp2fm-converted:0.0.1-SNAPSHOT",
+    "com.adobe.aem.learning:learning.ui.config:zip:cp2fm-converted:0.0.1-SNAPSHOT",
+    "com.adobe.aem.learning:learning.all:zip:cp2fm-converted:0.0.1-SNAPSHOT"
+  ],
+  "repoinit:TEXT|true":[
+    "# origin=com.adobe.aem.learning:learning.all:0.0.1-SNAPSHOT|com.adobe.aem.learning:learning.ui.config:0.0.1-SNAPSHOT source=org.apache.sling.jcr.repoinit.RepositoryInitializer~LEARN\r",
+    "create path (sling:OrderedFolder) /content/dam/LEARN\r",
+    "create path (nt:unstructured) /content/dam/LEARN/jcr:content\r",
+    "set properties on /content/dam/LEARN/jcr:content",
+    "  set cq:conf{String} to /conf/LEARN",
+    "  set jcr:title{String} to \"learn\"",
+    "end"
+  ],
+  "api-regions:JSON|false":[
+    {
+      "name":"global",
+      "exports":[
+        "com.adobe.aem.learning.core.filters",
+        "com.adobe.aem.learning.core.listeners",
+        "com.adobe.aem.learning.core.models",
+        "com.adobe.aem.learning.core.schedulers",
+        "com.adobe.aem.learning.core.servlets"
+      ]
+    }
+  ]
+}

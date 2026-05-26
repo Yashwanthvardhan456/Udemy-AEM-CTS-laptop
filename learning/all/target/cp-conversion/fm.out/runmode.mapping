@@ -1,0 +1,5 @@
+#File edited by the Apache Sling Content Package to Sling Feature converter
+#Mon May 25 08:53:58 IST 2026
+author=learning.all-author.json
+publish=learning.all-publish.json
+(default)=learning.all.json

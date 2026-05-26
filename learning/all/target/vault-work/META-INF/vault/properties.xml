@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<comment>learn - All</comment>
+<entry key="allowIndexDefinitions">false</entry>
+<entry key="created">2026-05-25T03:23:46.169Z</entry>
+<entry key="groupId">com.adobe.aem.learning</entry>
+<entry key="name">learning.all</entry>
+<entry key="description">All content package for learn</entry>
+<entry key="artifactId">learning.all</entry>
+<entry key="version">0.0.1-SNAPSHOT</entry>
+<entry key="packageType">container</entry>
+<entry key="requiresRoot">false</entry>
+<entry key="group">com.adobe.aem.learning</entry>
+</properties>

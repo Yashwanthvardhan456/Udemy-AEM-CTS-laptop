@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Created-By: Apache Jackrabbit FileVault - Package Maven Plugin 1.1.6
+Build-Jdk-Spec: 11
+Implementation-Title: learn - All
+Implementation-Version: 0.0.1-SNAPSHOT
+Content-Package-Type: container
+Content-Package-Id: com.adobe.aem.learning:learning.all:0.0.1-SNAPSHOT
+Content-Package-Description: All content package for learn
+Content-Package-Roots: /apps/LEARN-packages,/apps/LEARN-vendor-packages
+
